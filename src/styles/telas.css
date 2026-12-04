@@ -1,0 +1,183 @@
+/* Organizador Semanal: base e componentes compartilhados pelas telas.
+   Só usa tokens de tokens.css. Cópia de design/telas.css para o app: sem largura
+   máxima de 390 px (vale de 320 a 430), margens laterais com área segura, sem
+   font-size no html (o tamanho vem do tokens.css), rem recalibrado por --rem e
+   transições só em transform e opacity (sem background nem border-color). */
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--fundo); color: var(--tinta);
+  font: var(--t-corpo);
+  font-variation-settings: "SOFT" 100;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; text-align: inherit; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; }
+svg { width: var(--icone); height: var(--icone); fill: none; stroke: currentColor; stroke-width: var(--icone-traco); stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pequeno { width: 18px; height: 18px; }
+.so-leitor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: var(--r-chip); }
+
+/* Aparelho: áreas seguras do iPhone (barra de status em cima, indicador de início embaixo) */
+:root {
+  --area-topo: max(env(safe-area-inset-top), 47px);
+  --area-base: max(env(safe-area-inset-bottom), 34px);
+  --margem-e: max(var(--margem), env(safe-area-inset-left));
+  --margem-d: max(var(--margem), env(safe-area-inset-right));
+}
+.aparelho { height: 100dvh; display: flex; flex-direction: column; background: var(--fundo); }
+main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--area-topo) + var(--e-2)) var(--margem-d) var(--e-8) var(--margem-e); display: flex; flex-direction: column; gap: var(--e-6); }
+.aparelho:where(:not(:has(.nav))) > main { padding-bottom: max(var(--e-8), calc(var(--area-base) + var(--e-4))); }
+
+/* Topo: setas, data, adicionar */
+.topo { display: grid; gap: var(--e-3); }
+.setas { display: flex; }
+.seta { width: var(--toque); height: var(--toque); display: grid; place-items: center; border-radius: var(--r-pilula); color: var(--tinta); }
+.seta:active { background: var(--superficie-2); }
+.legenda { font: var(--t-legenda); color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+h1 { font: var(--t-data); font-variation-settings: "SOFT" 100, "opsz" 72; text-wrap: balance; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2); min-height: var(--toque); padding: 0 var(--e-4); border-radius: var(--r-pilula); font: var(--t-secao); text-decoration: none; }
+.botao.primario { background: var(--acento); color: var(--sobre-acento); }
+.botao.sec { background: var(--superficie-2); color: var(--tinta); box-shadow: inset 0 0 0 1.5px var(--borda-controle); }
+.botao.suave { background: var(--acento-suave); color: var(--acento-tinta); }
+
+/* Dia passado: rótulo à esquerda, link de volta à direita, na mesma linha.
+   A margem negativa deixa o alvo de 44 px ocupar o respiro do grid, sem aumentar a linha. */
+.linha-rotulo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--e-3); }
+.voltar { display: inline-flex; align-items: center; gap: 6px; min-height: var(--toque); margin-block: calc(var(--e-3) * -1); padding-inline: var(--e-2); margin-right: calc(var(--e-2) * -1); margin-left: auto; color: var(--acento-tinta); font: var(--t-apoio); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; border-radius: var(--r-chip); }
+
+/* Opção B do topo: rótulo e setas na mesma linha, botão de adicionar flutuante */
+.linha-dia { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); margin-bottom: calc(var(--e-2) * -1); }
+.linha-dia .setas { margin-right: calc(var(--e-2) * -1); }
+.area-flutuante { --flutuante: 56px; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.area-flutuante > main { padding-bottom: calc(var(--flutuante) + var(--e-4) * 2 + var(--e-2)); }
+.flutuante { position: absolute; right: var(--margem-d); bottom: var(--e-4); width: var(--flutuante); height: var(--flutuante); display: grid; place-items: center; border-radius: var(--r-pilula); background: var(--acento); color: var(--sobre-acento); box-shadow: var(--sombra); }
+.flutuante:focus-visible { outline-color: var(--tinta); outline-offset: 3px; border-radius: var(--r-pilula); }
+
+/* Seções e cards */
+.secao-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--e-3); margin-bottom: var(--e-3); }
+.secao-cab .legenda { margin-left: auto; text-align: right; }
+h2 { font: var(--t-secao); }
+.card { background: var(--superficie); border-radius: var(--r-card); box-shadow: var(--sombra); }
+
+/* Faixa de hábitos: cada hábito ocupa 3 linhas do grid da faixa (círculo, nome, estado)
+   e herda as linhas por subgrid, então o estado alinha entre vizinhos mesmo com nome de 2 linhas. */
+.faixa { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(4.75 * var(--rem)), 1fr)); gap: var(--e-2) var(--e-1); padding: var(--e-3) var(--e-2); }
+.habito { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--e-1); justify-items: center; align-items: start; padding: var(--e-1) 0; text-align: center; }
+.habito .nome { font: var(--t-legenda); color: var(--tinta); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; max-width: 100%; }
+.habito .estado { font: var(--t-legenda); font-weight: 400; color: var(--tinta-2); }
+.habito input { position: absolute; top: var(--e-1); left: 50%; margin: 0 0 0 -24px; width: 48px; height: 48px; appearance: none; background: transparent; border: 0; cursor: pointer; }
+.habito input:focus-visible { outline-color: var(--tinta); outline-offset: 3px; border-radius: var(--r-pilula); }
+.marca-habito, .habito .nivel { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--c-forte); background: var(--c-suave); color: var(--c-tinta); }
+.marca-habito svg { pointer-events: none; opacity: 0; transform: scale(0.4); transition: transform var(--mov-mola), opacity var(--mov); }
+.habito input:checked ~ .marca-habito { background: var(--c-forte); color: var(--sobre-forte); }
+.habito input:checked ~ .marca-habito svg { opacity: 1; transform: none; }
+.habito .nivel.sem-registro { background: transparent; border-style: dashed; color: var(--tinta-2); }
+.c-agua { --c-suave: var(--agua-suave); --c-forte: var(--agua-forte); --c-tinta: var(--agua-tinta); }
+.c-lavanda { --c-suave: var(--lavanda-suave); --c-forte: var(--lavanda-forte); --c-tinta: var(--lavanda-tinta); }
+.c-rosa { --c-suave: var(--rosa-suave); --c-forte: var(--rosa-forte); --c-tinta: var(--rosa-tinta); }
+.c-pessego { --c-suave: var(--pessego-suave); --c-forte: var(--pessego-forte); --c-tinta: var(--pessego-tinta); }
+.c-mel { --c-suave: var(--mel-suave); --c-forte: var(--mel-forte); --c-tinta: var(--mel-tinta); }
+.c-salvia { --c-suave: var(--salvia-suave); --c-forte: var(--salvia-forte); --c-tinta: var(--salvia-tinta); }
+.c-ceu { --c-suave: var(--ceu-suave); --c-forte: var(--ceu-forte); --c-tinta: var(--ceu-tinta); }
+.c-malva { --c-suave: var(--malva-suave); --c-forte: var(--malva-forte); --c-tinta: var(--malva-tinta); }
+
+/* Tarefas. O círculo fica centrado na primeira linha do nome em qualquer tamanho de texto:
+   --pad-tarefa dá 56 px de altura mínima a uma linha e cresce com o texto (unidade lh). */
+.tarefas { --pad-tarefa: max(var(--e-3), calc((56px - 1lh) / 2)); --sobe-caixa: calc(var(--pad-tarefa) + 0.5lh - var(--toque) / 2); padding: var(--e-1) var(--e-4); }
+.tarefa { display: grid; grid-template-columns: var(--toque) 1fr; align-items: start; }
+.tarefa + .tarefa { border-top: 1px solid var(--linha); }
+.tarefa .cx { position: relative; width: var(--toque); height: var(--toque); margin-left: -10px; margin-top: var(--sobe-caixa); display: grid; place-items: center; }
+.tarefa .cx input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; background: transparent; border: 0; cursor: pointer; }
+.tarefa .cx input:focus-visible { outline-offset: -2px; border-radius: 50%; }
+.marca { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--borda-controle); display: grid; place-items: center; color: var(--sobre-acento); }
+.marca svg { pointer-events: none; width: 16px; height: 16px; stroke-width: 3.5; opacity: 0; transform: scale(0.4); transition: transform var(--mov-mola), opacity var(--mov); }
+.cx input:checked ~ .marca { background: var(--acento); border-color: var(--acento); }
+.cx input:checked ~ .marca svg { opacity: 1; transform: none; }
+.tarefa .corpo { padding: var(--pad-tarefa) 0; display: grid; gap: var(--e-1); align-content: start; width: 100%; border-radius: var(--r-chip); }
+.tarefa .nome { font: var(--t-corpo); }
+.tarefa.feita .nome { color: var(--tinta-2); text-decoration: line-through; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); font: var(--t-apoio); color: var(--tinta-2); }
+.meta > span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.meta .hora { color: var(--tinta); font-weight: 600; }
+.origem { color: var(--acento-tinta); background: var(--acento-suave); border-radius: var(--r-pilula); padding: 2px 10px 2px 8px; font: var(--t-legenda); }
+
+/* Tarefa remarcada: sem caixa de marcar, anel tracejado com seta, tudo em --tinta-2 */
+.tarefa.remarcada .anel { width: var(--toque); height: var(--toque); margin-left: -10px; margin-top: var(--sobe-caixa); display: grid; place-items: center; color: var(--tinta-2); }
+.tarefa.remarcada .anel i { width: 24px; height: 24px; border-radius: 50%; border: 2px dashed var(--borda-controle); display: grid; place-items: center; }
+.tarefa.remarcada .anel svg { width: 14px; height: 14px; stroke-width: 2.5; }
+.tarefa.remarcada .corpo { cursor: default; }
+.tarefa.remarcada .nome { color: var(--tinta-2); font-style: italic; }
+.tarefa.remarcada .meta > span { font-weight: 600; }
+
+/* Estado vazio */
+.vazio { padding: var(--e-4); display: grid; justify-items: start; gap: var(--e-2); }
+.vazio h3 { font: var(--t-secao); }
+.vazio p { font: var(--t-apoio); color: var(--tinta-2); margin-bottom: var(--e-1); }
+
+/* Campo de texto livre */
+.campo { display: block; width: 100%; min-height: 128px; resize: none; padding: var(--e-4); background: var(--superficie); border: 1.5px solid var(--borda-controle); border-radius: var(--r-campo); font: var(--t-corpo); }
+.campo::placeholder { color: var(--tinta-2); opacity: 1; }
+.campo:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: var(--r-campo); }
+
+/* Barra de navegação inferior. A aba atual: pílula suave, rótulo em negrito e traço mais grosso. */
+.nav { container-type: inline-size; flex: none; background: var(--superficie); border-top: 1px solid var(--linha); padding: var(--e-1) max(var(--e-2), env(safe-area-inset-right)) var(--area-base) max(var(--e-2), env(safe-area-inset-left)); }
+.nav ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--e-1); }
+/* Texto ampliado (a partir de cerca de 117%): 2 × 2, para nenhum rótulo quebrar no meio da palavra */
+/* rem em condição de @container não aceita var(): no iOS vale 17 px, então o corte cai em 340 px, não 320 */
+@container (max-width: 20rem) { .nav ul { grid-template-columns: repeat(2, 1fr); } }
+.nav a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 60px; padding: var(--e-1) var(--e-1); text-decoration: none; color: var(--tinta-2); font: var(--t-legenda); text-align: center; overflow-wrap: anywhere; border-radius: var(--r-campo); }
+.nav .icone { position: relative; width: 56px; height: 32px; border-radius: var(--r-pilula); display: grid; place-items: center; }
+.nav a[aria-current="page"] { color: var(--tinta); font-weight: 700; }
+.nav a[aria-current="page"] .icone { color: var(--acento-tinta); }
+.nav a[aria-current="page"] svg { stroke-width: 2.5; }
+
+/* Janela inferior (folha): nova tarefa, novo hábito, seletor de nível, resumo do dia.
+   Fica dentro de .aparelho, depois de main e nav, que recebem o atributo inert.
+   Marcação: <div class="veu"></div><section class="janela" role="dialog" aria-modal="true" aria-labelledby="..."> */
+.aparelho { position: relative; overflow: hidden; }
+.veu { position: absolute; inset: 0; z-index: 2; background: var(--veu); }
+.janela { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; max-height: calc(100% - var(--area-topo) - var(--e-2)); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--e-4); padding: var(--e-2) var(--margem-d) calc(var(--area-base) + var(--e-4)) var(--margem-e); background: var(--superficie); border-radius: var(--r-janela) var(--r-janela) 0 0; box-shadow: var(--sombra); }
+.janela-pega { align-self: center; flex: none; width: 36px; height: 5px; border-radius: var(--r-pilula); background: var(--borda-controle); }
+.janela-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.janela-cab h2 { font: var(--t-titulo); font-variation-settings: "SOFT" 100, "opsz" 36; }
+.janela-fechar { flex: none; width: var(--toque); height: var(--toque); margin-right: -10px; display: grid; place-items: center; border-radius: var(--r-pilula); color: var(--tinta); }
+.janela .botao { width: 100%; min-height: 50px; }
+
+/* Janelas com formulário ou resumo: cabeçalho e ação ficam visíveis;
+   somente .janela-corpo rola. Confirmações curtas mantêm a .janela simples. */
+.janela-fixa { overflow: hidden; padding-bottom: 0; gap: var(--e-2); }
+.janela-fixa .janela-cab { flex: none; }
+.janela-form { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.janela-corpo { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--e-5); margin-inline: calc(var(--margem-e) * -1) calc(var(--margem-d) * -1); padding: var(--e-2) var(--margem-d) var(--e-2) var(--margem-e); scroll-padding-block: var(--e-3); }
+.janela-corpo > * { flex-shrink: 0; }
+.janela-rodape { flex: none; margin-inline: calc(var(--margem-e) * -1) calc(var(--margem-d) * -1); padding: var(--e-3) var(--margem-d) calc(var(--area-base) + var(--e-2)) var(--margem-e); background: var(--superficie); border-top: 1px solid var(--linha); }
+
+/* Segmentos: escolha única entre 2 ou 3 opções. Com rádios de verdade (label > input + texto)
+   ou com links, quando cada opção é uma página (a atual leva aria-current="page"). */
+.segmentos { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--e-1); padding: var(--e-1); border: 0; border-radius: var(--r-pilula); background: var(--superficie-2); box-shadow: inset 0 0 0 1.5px var(--borda-controle); }
+.segmentos label, .segmentos a { position: relative; display: grid; place-items: center; min-height: var(--toque); padding: 0 var(--e-3); border-radius: var(--r-pilula); font: var(--t-apoio); font-weight: 500; color: var(--tinta-2); text-align: center; text-decoration: none; }
+.segmentos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; border-radius: var(--r-pilula); cursor: pointer; }
+.segmentos label:has(input:checked), .segmentos a[aria-current="page"] { background: var(--superficie); color: var(--tinta); font-weight: 700; box-shadow: var(--sombra), inset 0 0 0 1.5px var(--tinta); }
+.segmentos input:focus-visible, .segmentos a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; border-radius: var(--r-pilula); }
+
+/* Interruptor: <input type="checkbox" role="switch" class="interruptor">, com rótulo.
+   O alvo tem 52 × 44; a trilha e o botão são desenhados por dentro. Ligado: botão à direita. */
+.interruptor { appearance: none; position: relative; flex: none; width: 52px; height: var(--toque); margin: 0; background: transparent; border: 0; border-radius: var(--r-pilula); cursor: pointer; }
+.interruptor::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 32px; border-radius: var(--r-pilula); background: var(--superficie-2); box-shadow: inset 0 0 0 2px var(--borda-controle); }
+.interruptor::before { content: ""; position: absolute; z-index: 1; top: 10px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--borda-controle); transition: transform var(--mov); }
+.interruptor:checked::after { background: var(--acento); box-shadow: none; }
+.interruptor:checked::before { transform: translateX(20px); background: var(--sobre-acento); }
+.interruptor:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; border-radius: var(--r-pilula); }
+.linha-interruptor { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--toque); }
+
+.msg-erro { display: flex; gap: var(--e-2); margin-top: var(--e-3); font: var(--t-apoio); }
+.msg-erro svg { width: 20px; height: 20px; margin-top: 1px; color: var(--erro); }
+.msg-erro p { text-wrap: pretty; }
+.msg-erro strong { display: block; color: var(--erro); font-weight: 700; }
+.botao[disabled], .botao[aria-disabled="true"] { background: var(--superficie-2); color: var(--apagado); box-shadow: inset 0 0 0 1.5px var(--linha); cursor: not-allowed; }
+.botao.perigo { background: var(--erro); color: var(--sobre-acento); }
+.botao.apagar { background: transparent; color: var(--erro); box-shadow: inset 0 0 0 1.5px var(--erro); }

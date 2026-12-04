@@ -1,0 +1,56 @@
+/* Movimento do app. Só transform e opacity, nas durações de tokens.css (--mov, --mov-longo,
+   --mov-mola), que zeram com "reduzir movimento". */
+
+@keyframes tela-entra { from { opacity: 0; transform: translateY(var(--e-4)); } }
+@keyframes tela-surge { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+
+/* Tela: o contêiner só aparece e os blocos de dentro sobem, um depois do outro. */
+.aparelho > main, .aparelho > .area-flutuante { animation: tela-surge var(--mov) backwards; }
+:is(.tela-dia, .tela-habitos, .tela-ajustes) main > * { animation: tela-entra var(--mov-longo) backwards; }
+:is(.tela-dia, .tela-habitos, .tela-ajustes) main > :nth-child(2) { animation-delay: 60ms; }
+:is(.tela-dia, .tela-habitos, .tela-ajustes) main > :nth-child(3) { animation-delay: 120ms; }
+:is(.tela-dia, .tela-habitos, .tela-ajustes) main > :nth-child(4) { animation-delay: 180ms; }
+:is(.tela-dia, .tela-habitos, .tela-ajustes) main > :nth-child(n + 5) { animation-delay: 240ms; }
+.semana > *, .mes > * { animation: tela-entra var(--mov-longo) backwards; }
+
+/* Linhas de tarefa e cartões de hábito entram em cascata. */
+.tela-dia .tarefa, .tela-habitos .lista > * { animation: tela-entra var(--mov-longo) backwards; animation-delay: 140ms; }
+.tela-dia .tarefa:nth-child(2), .tela-habitos .lista > :nth-child(2) { animation-delay: 200ms; }
+.tela-dia .tarefa:nth-child(3), .tela-habitos .lista > :nth-child(3) { animation-delay: 260ms; }
+.tela-dia .tarefa:nth-child(n + 4), .tela-habitos .lista > :nth-child(n + 4) { animation-delay: 320ms; }
+
+/* Botão flutuante: surge com um pulinho. */
+.flutuante { animation: pop var(--mov-mola) 220ms backwards; }
+
+/* Janelas: sobem da borda de baixo e descem ao fechar. */
+@keyframes janela-sobe { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes janela-desce { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes veu-entra { from { opacity: 0; } }
+@keyframes veu-sai { to { opacity: 0; } }
+dialog.janela[open] { animation: janela-sobe var(--mov-longo) backwards; }
+dialog.janela[open]::backdrop { animation: veu-entra var(--mov-longo) backwards; }
+dialog.janela.assentada[open] { animation: none; }
+dialog.janela.assentada[open]::backdrop { animation: none; }
+dialog.janela.fechando { animation: janela-desce var(--mov) forwards; }
+dialog.janela.fechando::backdrop { animation: veu-sai var(--mov) forwards; }
+
+/* Toque: o controle afunda e volta com mola. */
+.botao, .flutuante, .nav a, .janela-fechar { transition: transform var(--mov-mola); }
+.botao:active, .flutuante:active { transform: scale(0.94); transition-duration: 120ms; }
+.nav a:active { transform: scale(0.92); transition-duration: 120ms; }
+
+/* Barra de abas: a pílula cresce do centro e o ícone dá um pulinho. */
+.nav .icone { isolation: isolate; }
+.nav .icone::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--r-pilula); background: var(--acento-suave); opacity: 0; transform: scaleX(0.4); transition: transform var(--mov-mola), opacity var(--mov); }
+.nav a[aria-current="page"] .icone::before { opacity: 1; transform: none; }
+.nav .icone svg { transition: transform var(--mov-mola); }
+.nav a[aria-current="page"] .icone svg { transform: translateY(-1px) scale(1.1); }
+
+/* Abertura: só quando o app abre do zero (ver features/shell/splash.tsx). */
+@keyframes abertura-texto { from { opacity: 0; transform: scale(0.88); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1.08); } }
+@keyframes abertura-sai { to { opacity: 0; } }
+.abertura { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 0 var(--e-6) 18dvh; background: var(--abertura-fundo); color: var(--abertura-texto); animation: abertura-sai 500ms ease 1900ms forwards; }
+.abertura-texto { display: grid; max-width: 100%; justify-items: center; gap: var(--e-2); margin: 0; text-align: center; animation: abertura-texto 2400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.abertura-texto span { font: 400 min(calc(1.75 * var(--rem)), 7.5vw)/1.3 var(--fonte-abertura); }
+.abertura-texto strong { font: 400 min(calc(4.75 * var(--rem)), 19vw)/1.4 var(--fonte-abertura); }

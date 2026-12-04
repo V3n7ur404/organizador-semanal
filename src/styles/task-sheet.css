@@ -1,0 +1,72 @@
+dialog.janela { position: fixed; inset: 0 0 auto 0; top: calc(var(--topo-visivel, 0px) + var(--altura-visivel, 100dvh)); transform: translateY(-100%); margin: 0; width: 100%; max-width: none; max-height: calc(var(--altura-visivel, 100dvh) - var(--area-topo) - var(--e-2)); border: 0; color: inherit; }
+dialog.janela:not([open]) { display: none; }
+dialog.janela::backdrop { background: var(--veu); }
+dialog.janela:focus { outline: none; }
+dialog.janela h2:focus { outline: none; }
+
+.janela.confirma { padding-bottom: calc(var(--area-base) + var(--e-4)); gap: var(--e-3); }
+.janela.confirma h2 { font: var(--t-titulo); font-variation-settings: "SOFT" 100, "opsz" 36; text-wrap: balance; overflow-wrap: anywhere; }
+.janela.confirma p { font: var(--t-corpo); color: var(--tinta); }
+.janela.confirma .acoes { display: grid; gap: var(--e-3); margin-top: var(--e-2); }
+.janela .botao { padding-block: var(--e-2); }
+.janela .botao:focus-visible { outline-color: var(--tinta); }
+
+.janela-tarefa .par { display: grid; gap: var(--e-2); }
+.janela-tarefa .rotulo { font: var(--t-apoio); font-weight: 600; color: var(--tinta); }
+.janela-tarefa .apoio { font: var(--t-apoio); color: var(--tinta-2); }
+.janela-tarefa .entrada { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 0 var(--e-4); background: var(--superficie); border: 1.5px solid var(--borda-controle); border-radius: var(--r-campo); font: var(--t-corpo); font-variant-numeric: tabular-nums; color: var(--tinta); }
+.janela-tarefa .entrada::placeholder { color: var(--tinta-2); opacity: 1; }
+.janela-tarefa .entrada:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.janela-tarefa .entrada:disabled { background: var(--superficie-2); color: var(--tinta-2); }
+.janela-tarefa .entrada[aria-invalid="true"] { border-color: var(--erro); }
+.janela-tarefa input[type="number"].entrada { max-width: 7rem; }
+.janela-tarefa fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.janela-tarefa fieldset > legend { padding: 0; }
+.janela-tarefa .msg-erro { margin-top: 0; }
+
+.janela-tarefa .grupo { display: grid; gap: var(--e-4); padding: var(--e-4); background: var(--superficie-2); border-radius: var(--r-card); }
+.janela-tarefa .grupo .linha-interruptor { align-items: flex-start; }
+.janela-tarefa .grupo .txt { display: grid; gap: 2px; padding-top: 10px; }
+.janela-tarefa .grupo .txt label { font: var(--t-secao); }
+.janela-tarefa .corte { border-top: 1px solid var(--linha); margin-inline: calc(var(--e-4) * -1); }
+.janela-tarefa .bloco-aviso { display: grid; gap: var(--e-4); }
+.janela-tarefa .horas { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--e-3); }
+.janela-tarefa .sub { display: grid; gap: var(--e-3); padding: var(--e-3); background: var(--superficie); border-radius: var(--r-campo); }
+
+.janela-tarefa .opcoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.janela-tarefa .ficha { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--toque); padding: 0 var(--e-4); border-radius: var(--r-pilula); background: var(--superficie); box-shadow: inset 0 0 0 1.5px var(--borda-controle); font: var(--t-apoio); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.janela-tarefa .ficha input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; border-radius: var(--r-pilula); cursor: pointer; }
+.janela-tarefa .ficha input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.janela-tarefa .ficha svg { display: none; width: 18px; height: 18px; stroke-width: 3; }
+.janela-tarefa .ficha:has(input:checked) { background: var(--acento-suave); color: var(--acento-tinta); font-weight: 700; box-shadow: inset 0 0 0 2px var(--acento-tinta); }
+.janela-tarefa .ficha:has(input:checked) svg { display: block; }
+.janela-tarefa .aviso-quando { display: flex; align-items: flex-start; gap: var(--e-2); min-height: 1lh; }
+.janela-tarefa .aviso-quando svg { width: 18px; height: 18px; margin-top: 0.2lh; color: var(--tinta-2); flex: none; }
+
+.janela-tarefa .cores { display: grid; gap: var(--e-2); }
+.janela-tarefa .cores-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: var(--e-1); margin-top: var(--e-1); }
+.janela-tarefa .cor { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--e-1); min-height: var(--toque); padding: var(--e-2) 0; text-align: center; }
+.janela-tarefa .cor input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; border-radius: var(--r-campo); cursor: pointer; }
+.janela-tarefa .cor input:focus-visible { outline: 3px solid var(--tinta); outline-offset: -2px; }
+.janela-tarefa .amostra { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c-forte); color: var(--sobre-forte); transition: box-shadow var(--mov); }
+.janela-tarefa .amostra svg { width: 22px; height: 22px; stroke-width: 3; visibility: hidden; }
+.janela-tarefa .cor input:checked ~ .amostra { box-shadow: 0 0 0 3px var(--superficie), 0 0 0 5px var(--tinta); }
+.janela-tarefa .cor input:checked ~ .amostra svg { visibility: visible; }
+.janela-tarefa .cor .nome { font: var(--t-legenda); color: var(--tinta); overflow-wrap: anywhere; }
+.janela-tarefa .cor input:checked ~ .nome { font-weight: 700; }
+
+.janela-tarefa .janela-rodape.duas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.janela-tarefa .janela-rodape.duas .apagar { width: auto; flex: 0 0 auto; padding-inline: var(--e-5); }
+.janela-tarefa .janela-rodape.duas .primario { width: auto; flex: 1 1 8rem; }
+.janela-tarefa .msg-erro { flex-wrap: wrap; align-items: center; }
+.janela-tarefa .msg-erro a { display: inline-flex; align-items: center; min-height: var(--toque); font-weight: 600; color: inherit; text-decoration: underline; }
+
+/* iOS ignora a largura de input date/time sem appearance none e estoura a coluna. */
+.janela-tarefa .par, .janela-tarefa .grupo > * { min-width: 0; }
+.janela-tarefa .entrada { box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; -webkit-appearance: none; appearance: none; }
+.janela-tarefa input[type="date"].entrada, .janela-tarefa input[type="time"].entrada { display: flex; align-items: center; height: 48px; min-inline-size: 0; padding-block: 0; text-align: start; appearance: none; -webkit-appearance: none; }
+.janela-tarefa input[type="date"].entrada::-webkit-date-and-time-value, .janela-tarefa input[type="time"].entrada::-webkit-date-and-time-value { min-height: 1.3em; margin: 0; text-align: start; }
+.janela-tarefa input[type="date"].entrada::-webkit-datetime-edit, .janela-tarefa input[type="time"].entrada::-webkit-datetime-edit { padding: 0; }
+.janela-tarefa .entrada::-webkit-date-and-time-value { min-width: 0; text-align: start; }
+.janela-tarefa .horas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.janela-tarefa .horas > * { min-width: 0; }

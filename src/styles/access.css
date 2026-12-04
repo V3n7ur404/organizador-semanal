@@ -1,0 +1,102 @@
+/* Tela 6: instalação, chave de acesso e ajustes. Cópia de design/06-instalacao-chave-ajustes.css
+   escopada por área: .tela-acesso (instalação e chave) e .tela-ajustes (ajustes).
+   Só usa tokens de tokens.css e peças de telas.css. */
+
+:root {
+  /* Fonte da chave: monoespaçada, para conferir letra a letra. Pilha do sistema, sem download. */
+  --fonte-chave: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- Telas sem barra de navegação (instalação e chave) ---------- */
+
+.tela-acesso { padding-top: calc(var(--area-topo) + var(--e-6)); gap: var(--e-8); }
+/* Instalação: sobra de 112 px embaixo para a barra do Safari (endereço + botões) não cobrir o fim da página */
+.tela-acesso.no-safari { padding-bottom: calc(112px + var(--e-4)); }
+
+:is(.tela-acesso, .tela-ajustes) .cab-tela { display: grid; justify-items: start; gap: var(--e-3); }
+:is(.tela-acesso, .tela-ajustes) .marca-app { width: 56px; height: 56px; margin-bottom: var(--e-2); display: grid; place-items: center; border-radius: var(--r-card); background: var(--acento-suave); color: var(--acento-tinta); }
+:is(.tela-acesso, .tela-ajustes) .marca-app svg { width: 28px; height: 28px; }
+:is(.tela-acesso, .tela-ajustes) .lead { color: var(--tinta-2); text-wrap: pretty; }
+:is(.tela-acesso, .tela-ajustes) .lead strong { color: var(--tinta); font-weight: 600; }
+
+/* ---------- Instalação: passos numerados ---------- */
+
+.tela-acesso .passos { counter-reset: passo; padding: var(--e-1) var(--e-4); }
+.tela-acesso .passos li { counter-increment: passo; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; column-gap: var(--e-3); align-items: start; padding: var(--e-4) 0; }
+.tela-acesso .passos li + li { border-top: 1px solid var(--linha); }
+/* O número é decoração do contador: o leitor de tela já anuncia "1 de 3" pela lista */
+.tela-acesso .passos li::before { content: counter(passo); content: counter(passo) / ""; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font: var(--t-secao); font-variant-numeric: tabular-nums; }
+.tela-acesso .passo-texto { display: grid; gap: var(--e-1); padding-top: 3px; min-width: 0; }
+.tela-acesso .passo-texto h3 { font: var(--t-secao); }
+.tela-acesso .passo-texto p { font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }
+.tela-acesso .passo-icone { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--r-campo); background: var(--acento-suave); color: var(--acento-tinta); }
+.tela-acesso .depois { display: flex; gap: var(--e-3); align-items: flex-start; color: var(--tinta-2); font: var(--t-apoio); }
+.tela-acesso .depois svg { margin-top: 1px; color: var(--acento-tinta); }
+.tela-acesso .depois p { text-wrap: pretty; }
+.tela-acesso .depois strong { color: var(--tinta); font-weight: 600; }
+
+/* ---------- Chave de acesso ---------- */
+
+.tela-acesso .form-chave { display: grid; gap: var(--e-6); }
+.tela-acesso .rotulo { display: block; margin-bottom: var(--e-2); font: var(--t-secao); }
+.tela-acesso .campo-chave { min-height: 120px; font: 400 var(--rem)/1.5 var(--fonte-chave); letter-spacing: 0.02em; overflow-wrap: anywhere; word-break: break-all; }
+/* Campo com erro: o contorno vermelho vem junto de ícone e texto logo abaixo, nunca sozinho */
+.tela-acesso .campo-chave[aria-invalid="true"] { border-color: var(--erro); box-shadow: inset 0 0 0 1px var(--erro); }
+.tela-acesso .ajuda-campo { display: flex; gap: var(--e-2); margin-top: var(--e-3); font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }
+.tela-acesso .ajuda-campo svg { width: 18px; height: 18px; margin-top: 2px; }
+.tela-acesso .msg-erro { display: flex; gap: var(--e-2); margin-top: var(--e-3); font: var(--t-apoio); }
+.tela-acesso .msg-erro svg { width: 20px; height: 20px; margin-top: 1px; color: var(--erro); }
+.tela-acesso .msg-erro p { text-wrap: pretty; }
+.tela-acesso .msg-erro strong { display: block; color: var(--erro); font-weight: 700; }
+.tela-acesso .msg-erro + .ajuda-campo { margin-top: var(--e-2); }
+
+/* Trocar a chave: voltar fica à esquerda, antes do título. */
+.tela-acesso > .voltar { align-self: flex-start; margin-inline: calc(var(--e-2) * -1) auto; margin-block: 0; }
+
+/* ---------- Ajustes ---------- */
+
+.tela-ajustes .bloco { padding: var(--e-4); display: grid; gap: var(--e-4); }
+.tela-ajustes .estado-resumo { display: flex; align-items: flex-start; gap: var(--e-3); }
+.tela-ajustes .estado-resumo svg { width: 28px; height: 28px; margin-top: 1px; }
+.tela-ajustes .estado-resumo.ok svg { color: var(--ok); }
+.tela-ajustes .estado-resumo.problema svg { color: var(--erro); }
+.tela-ajustes .estado-resumo h3 { font: var(--t-titulo); font-variation-settings: "SOFT" 100, "opsz" 36; text-wrap: balance; }
+.tela-ajustes .estado-resumo p { margin-top: var(--e-1); font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }
+
+.tela-ajustes .diag { display: grid; }
+.tela-ajustes .diag-linha { display: grid; gap: 2px; padding: var(--e-3) 0; border-top: 1px solid var(--linha); }
+.tela-ajustes .diag dt { font: var(--t-apoio); color: var(--tinta-2); }
+.tela-ajustes .valor { display: flex; align-items: flex-start; gap: var(--e-2); font: var(--t-secao); font-variant-numeric: tabular-nums; }
+.tela-ajustes .valor svg { margin-top: 1px; }
+.tela-ajustes .valor.ok svg { color: var(--ok); }
+.tela-ajustes .valor.problema svg { color: var(--erro); }
+.tela-ajustes .valor.neutro svg { color: var(--tinta-2); }
+.tela-ajustes .diag dd { display: grid; gap: var(--e-1); }
+.tela-ajustes .diag .ajuda { font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }
+
+.tela-ajustes .acoes { display: grid; gap: var(--e-3); }
+.tela-ajustes .acoes .botao { width: 100%; min-height: 50px; }
+.tela-ajustes .acoes .nota { font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }
+.tela-ajustes .botao[disabled] { background: var(--superficie-2); color: var(--apagado); box-shadow: inset 0 0 0 1.5px var(--linha); cursor: not-allowed; }
+
+.tela-ajustes .como-resolver { display: grid; gap: var(--e-2); padding: var(--e-4); border-radius: var(--r-campo); background: var(--superficie-2); }
+.tela-ajustes .como-resolver h3 { display: flex; align-items: center; gap: var(--e-2); font: var(--t-secao); }
+.tela-ajustes .como-resolver h3 svg { color: var(--acento-tinta); }
+.tela-ajustes .como-resolver p { font: var(--t-corpo); text-wrap: pretty; }
+.tela-ajustes .como-resolver ol { display: grid; gap: var(--e-1); padding-left: 1.5em; font: var(--t-corpo); }
+.tela-ajustes .como-resolver li { padding-left: var(--e-1); text-wrap: pretty; }
+.tela-ajustes .como-resolver li::marker { color: var(--acento-tinta); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tela-ajustes .como-resolver strong { font-weight: 600; }
+
+.tela-ajustes .chave-guardada { display: flex; align-items: center; gap: var(--e-3); }
+.tela-ajustes .chave-guardada .marca-app { width: 44px; height: 44px; margin: 0; border-radius: var(--r-campo); flex: none; }
+.tela-ajustes .chave-guardada .marca-app svg { width: 24px; height: 24px; }
+.tela-ajustes .chave-guardada p { font: var(--t-secao); }
+.tela-ajustes .chave-guardada .fim { display: block; font: 500 calc(0.9375 * var(--rem))/1.45 var(--fonte-chave); color: var(--tinta-2); letter-spacing: 0.04em; }
+
+.tela-ajustes .sobre { display: grid; }
+.tela-ajustes .sobre > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-1) var(--e-3); padding: var(--e-3) 0; }
+.tela-ajustes .sobre > div + div { border-top: 1px solid var(--linha); }
+.tela-ajustes .sobre dt { color: var(--tinta-2); }
+.tela-ajustes .sobre dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tela-ajustes .bloco .nota-simples { font: var(--t-apoio); color: var(--tinta-2); text-wrap: pretty; }

@@ -1,0 +1,12 @@
+# Dependências e saída de build
+node_modules/
+dist/
+
+# Variáveis de ambiente: só os exemplos, sem segredo, vão para o git
+.env*
+!.env.example
+!.env.e2e
+
+# Saída do Playwright
+test-results/
+playwright-report/

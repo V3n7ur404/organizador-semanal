@@ -1,0 +1,43 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/figtree/wght-italic.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource/petit-formal-script/latin-400.css";
+
+@import "./tokens.css";
+@import "./telas.css" layer(components);
+@import "./access.css" layer(components);
+@import "./settings.css" layer(components);
+@import "./note.css" layer(components);
+@import "./task-sheet.css" layer(components);
+@import "./calendar.css" layer(components);
+@import "./habits.css" layer(components);
+@import "./motion.css" layer(components);
+
+@theme inline {
+  --color-*: initial;
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-linha: var(--linha);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-borda-controle: var(--borda-controle);
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-acento-tinta: var(--acento-tinta);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-ok: var(--ok);
+  --color-erro: var(--erro);
+}
+
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Foco programático no título ao trocar de aba (leitor de tela): sem anel visível. */
+h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }

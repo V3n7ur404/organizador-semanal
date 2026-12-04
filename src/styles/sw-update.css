@@ -1,0 +1,18 @@
+/* Aviso de nova versão do app. Só usa tokens; vive na mesma camada que telas.css. */
+@layer theme, base, components, utilities;
+@layer components {
+  .aviso-versao {
+    position: fixed;
+    z-index: 10;
+    left: var(--margem-e);
+    right: var(--margem-d);
+    bottom: calc(60px + var(--area-base) + var(--e-3));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--e-3);
+    padding: var(--e-3) var(--e-4);
+  }
+  .aviso-versao p { font: var(--t-apoio); }
+  .aviso-versao .botao { flex: none; }
+}

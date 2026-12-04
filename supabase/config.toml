@@ -1,0 +1,3 @@
+# Mínimo: só o que o deploy da Edge Function precisa.
+[functions.send-reminders]
+verify_jwt = false

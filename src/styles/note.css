@@ -1,0 +1,43 @@
+/* Nota do dia: estados que o mockup não desenha (carregando, sem conexão, estado da
+   anotação e aviso de falha ao concluir). O visual da tela está em telas.css. */
+
+.tela-dia main { scroll-padding-bottom: calc(var(--flutuante) + var(--e-4) * 2); }
+
+.tela-dia .tarefa { display: block; position: relative; overflow: hidden; }
+.tela-dia .tarefa-fio { padding-right: var(--e-2); display: grid; grid-template-columns: var(--toque) minmax(0, 1fr); align-items: start; background: var(--superficie); touch-action: pan-y; transform: translateX(var(--arrasto, 0px)); transition: transform var(--mov); }
+.tela-dia .tarefa-fio.arrastando { transition: none; }
+.tela-dia .tarefa.deslocada { background: var(--superficie-2); border-radius: var(--r-campo); }
+.tela-dia .tarefa-fio.deslocada { border-radius: var(--r-campo); box-shadow: inset 0 0 0 1.5px var(--borda-controle); }
+.tela-dia .tarefa.saindo { pointer-events: none; }
+.tela-dia .apagar-arrasto { position: absolute; top: 50%; right: calc((88px - var(--toque)) / 2); width: var(--toque); height: var(--toque); margin-top: calc(var(--toque) / -2); display: grid; place-items: center; border-radius: var(--r-pilula); background: var(--erro); color: var(--sobre-acento); transition: transform var(--mov); }
+.tela-dia .apagar-arrasto svg { width: 22px; height: 22px; stroke-width: 2.5; }
+.tela-dia .apagar-arrasto.pronto { transform: scale(1.18); }
+.tela-dia .apagar-arrasto:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.tela-dia .tarefa .nome { overflow-wrap: anywhere; }
+
+.tela-dia .vazio.carregando p { color: var(--tinta-2); font: var(--t-apoio); margin: 0; }
+.tela-dia .vazio[role="alert"] p { color: var(--tinta); font: var(--t-apoio); font-weight: 600; }
+
+.tela-dia .estado-tarefas,
+.tela-dia .estado-anotacao { font: var(--t-legenda); color: var(--tinta-2); font-variant-numeric: tabular-nums; margin-left: auto; text-align: right; }
+.tela-dia .estado-tarefas { min-height: 1lh; margin-top: var(--e-2); }
+.tela-dia .campo:disabled { background: var(--superficie-2); color: var(--tinta-2); }
+
+.faixa-habitos { padding: var(--e-3) var(--e-2); border-radius: var(--r-card); background: var(--superficie); box-shadow: var(--sombra); }
+.faixa-habitos-cab { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e-2); margin-bottom: var(--e-3); }
+.faixa-habitos-cab h2 { font: var(--t-secao); }
+.faixa-habitos-cab span { color: var(--tinta-2); font: var(--t-legenda); font-variant-numeric: tabular-nums; }
+.faixa-habitos-lista { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e-3) var(--e-1); }
+.faixa-habitos-lista li { min-width: 0; display: grid; justify-items: center; align-content: start; gap: 2px; text-align: center; }
+.faixa-habitos .marca-habito { width: 48px; height: 48px; }
+.faixa-habitos button.marca-habito svg { visibility: visible; }
+.faixa-habitos button.marca-habito[aria-pressed="true"] { background: var(--c-forte); color: var(--sobre-forte); }
+.faixa-habitos button.marca-habito:disabled { color: var(--tinta-2); background: var(--superficie-2); border-style: dashed; }
+.marca-habito-nome { max-width: 100%; overflow-wrap: anywhere; font: var(--t-legenda); }
+.marca-habito-estado { color: var(--tinta-2); font: var(--t-legenda); }
+.tela-dia .estado-tarefas.problema,
+.tela-dia .estado-anotacao.problema { color: var(--erro); font-weight: 600; }
+
+.tela-dia .aviso-desfazer { position: absolute; z-index: 5; left: var(--margem-e); right: calc(var(--margem-d) + var(--flutuante) + var(--e-3)); bottom: var(--e-4); min-height: var(--flutuante); display: flex; align-items: center; justify-content: space-between; gap: var(--e-2); padding: 0 var(--e-2) 0 var(--e-4); border-radius: var(--r-pilula); background: var(--tinta); color: var(--fundo); box-shadow: var(--sombra); font: var(--t-apoio); animation: tela-entra var(--mov) backwards; }
+.tela-dia .aviso-desfazer button { flex: none; min-height: var(--toque); padding: 0 var(--e-3); border-radius: var(--r-pilula); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tela-dia .aviso-desfazer button:focus-visible { outline: 2px solid var(--fundo); outline-offset: -2px; }

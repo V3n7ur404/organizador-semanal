@@ -1,0 +1,166 @@
+/* Tela 4: calendário semanal. Só o que o telas.css não tem: topo da semana, grade de 7 colunas,
+   blocos, linha de agora e o horário marcado ao toque. Usa só tokens.
+
+   Geometria em rem (e não em px) para a grade crescer junto com o tamanho de texto do iPhone:
+   - meia hora = 2,75 rem = 44 px: a célula vazia e o bloco de 30 min têm a altura do alvo de toque;
+   - coluna das horas = 2,75 rem; as 7 colunas dividem o resto (cerca de 49,4 px cada em 390 px). */
+
+.semana {
+  --dias: 7;
+  --hoje-pos: 5;
+  --hora: 5.5rem;
+  --meia: 2.75rem;
+  --col-hora: 2.75rem;
+  --folga-topo: 0.75rem;   /* respiro acima da primeira linha de hora, para o rótulo "07:00" caber */
+  --larg-bloco-tinta: 0;
+  display: block;
+  padding: 0 0 var(--e-4);
+}
+
+/* A barra de status do iPhone fica por cima de tudo o que rola. */
+.semana .cobre-status { position: sticky; top: 0; z-index: 6; height: var(--area-topo); background: var(--fundo); }
+
+/* Topo: Semana / Mês, depois título com as setas, depois a dica. Rola junto com a grade. */
+.semana .sem-topo { display: grid; gap: var(--e-2); padding: var(--e-2) var(--margem) var(--e-3); }
+.semana .sem-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3); margin-top: var(--e-1); }
+.semana .sem-cab .setas { margin-right: calc(var(--e-2) * -1); }
+.semana .sem-cab h1 { font: var(--t-titulo); font-variation-settings: "SOFT" 100, "opsz" 36; }
+.semana .dica { margin-top: calc(var(--e-2) * -1); }
+.semana-alt { --dias: 3; --hoje-pos: 1; }
+/* O cabeçalho preso e a tira de dias cobrem a rolagem: a âncora do foco para depois deles
+   (WCAG 2.4.11, foco não encoberto). Barra de status + cabeçalho (3,5 rem) + respiro. */
+.semana { scroll-padding-top: calc(var(--area-topo) + 3.5rem + var(--e-4)); }
+.semana .sem-dias { container: tira / inline-size; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-left: var(--e-8); margin-right: var(--e-2); margin-bottom: var(--e-2); }
+.semana .sem-dias .cab-dia { min-width: 44px; }
+
+/* Cabeçalho dos dias: fica preso no topo ao rolar, logo abaixo da barra de status. */
+.semana .grade-tudo { position: relative; }
+.semana .cab-semana { container: cab / inline-size; }
+.semana .cab-semana, .semana .grade { display: grid; grid-template-columns: var(--col-hora) repeat(var(--dias), minmax(0, 1fr)); }
+.semana .cab-semana { position: sticky; top: var(--area-topo); z-index: 5; background: var(--fundo); border-bottom: 1px solid var(--linha); }
+.semana .cab-dia { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 3.5rem; padding: var(--e-1) 0; color: var(--tinta-2); text-decoration: none; font-variant-numeric: tabular-nums; border-radius: var(--r-chip); }
+.semana .cab-dia .sem { font: var(--t-legenda); }
+.semana .cab-dia .num { display: grid; place-items: center; min-width: 34px; height: 34px; padding-inline: 0.15em; border-radius: var(--r-pilula); color: var(--tinta); font: var(--t-corpo); line-height: 1; }
+/* Texto ampliado (cerca de 111% ou mais): as sete colunas não crescem, então "dom seg ter" se
+   encostariam. O nome do dia vira a inicial; o nome completo está no título de cada coluna. */
+@container cab (max-width: 22rem) { .semana .cab-dia .sem .mais { display: none; } }
+@container tira (max-width: 19.5rem) { .semana .cab-dia .sem .mais { display: none; } }
+/* No estudo de três dias as colunas têm 115 px: o nome do dia cabe em qualquer tamanho. */
+.semana.semana-alt .cab-semana .sem .mais { display: inline; }
+/* Hoje: círculo cheio no número e rótulo em negrito. A forma carrega o aviso; a cor só reforça. */
+.semana .cab-dia.hoje { background: var(--superficie); }
+.semana .cab-dia.hoje .sem { color: var(--acento-tinta); font-weight: 700; }
+.semana .cab-dia.hoje .num { background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+
+/* Grade */
+.semana .grade { position: relative; padding-top: var(--folga-topo); }
+.semana .horas { position: relative; }
+.semana .hora { position: absolute; right: 6px; top: calc(var(--i) * var(--meia)); transform: translateY(-50%); font: var(--t-legenda); color: var(--tinta-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.semana .col { position: relative; height: calc(var(--meia) * 30); border-left: 1px solid var(--linha); border-bottom: 1px solid var(--linha); background-image: linear-gradient(to bottom, var(--linha) 1px, transparent 1px); background-size: 100% var(--hora); }
+.semana .col.hoje { background-color: var(--superficie); }
+
+/* Célula vazia: controle de meia hora (44 px de altura, a largura da coluna), sem desenho até o foco. */
+.semana .cel { position: absolute; left: 0; right: 0; top: calc(var(--i) * var(--meia)); height: var(--meia); display: block; padding: 0; border-radius: 0; }
+.semana .cel:active { background: var(--acento-suave); }
+.semana .cel:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; border-radius: var(--r-chip); background: var(--acento-suave); }
+
+/* Bloco: fundo suave, faixa forte à esquerda, texto na tinta da cor (igual à amostra aprovada).
+   Alto e largo como a tarefa; a borda de cima e de baixo é transparente e só separa vizinhos sem encolher o alvo.
+   --k e --m: posição e total de blocos simultâneos (lado a lado). */
+.semana .bloco { --k: 0; --m: 1; position: absolute; z-index: 1; display: block; overflow: hidden;
+  top: calc(var(--i) * var(--meia)); height: calc(var(--n) * var(--meia));
+  left: calc(1px + (100% - 2px) * var(--k) / var(--m)); width: calc((100% - 2px) / var(--m));
+  padding: 1px 1px 1px 2px; border: solid transparent; border-width: 1px 0 1px 3px; border-left-color: var(--c-forte);
+  border-radius: var(--r-chip); background: var(--c-suave); background-clip: padding-box; color: var(--c-tinta); }
+.semana .bloco:focus-visible { outline: 3px solid var(--tinta); outline-offset: 1px; z-index: 2; }
+.semana .bloco .tit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--l); line-clamp: var(--l); overflow: hidden; overflow-wrap: anywhere; hyphens: auto; font: var(--t-legenda); font-weight: 600; line-height: 1.2; }
+/* Concluída: texto em --tinta-2 e riscado (nunca opacity). O fundo e a faixa mantêm a cor da tarefa. */
+.semana .bloco.feita { color: var(--tinta-2); }
+.semana .bloco.feita .tit { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+
+/* Na grade de 3 dias a concluída leva check e --tinta-2, sem tachado (achado 2 da auditoria
+   vale para qualquer grade; o tachado fica na lista da tela 1). O aria-label diz "concluída". */
+.semana.semana-alt .bloco.feita .tit { text-decoration: none; }
+.semana .bloco .ok { display: inline-block; width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Mais de 2 blocos no mesmo horário: a grade mostra 2 colunas (teto .
+   O bloco da última coluna leva o selo "+N" e vira o botão que abre a lista do horário. */
+.semana .bloco.com-mais { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--e-1); }
+.semana .bloco .mais-n { flex: none; padding: 0 var(--e-2); border-radius: var(--r-pilula); background: var(--c-tinta); color: var(--c-suave); font: var(--t-legenda); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Lista do horário (janela inferior): cada tarefa do horário, aberta ou não, é um link de 56 px ou mais. */
+.semana .lista-horario { display: grid; gap: var(--e-2); }
+.semana .item-hora { display: grid; grid-template-columns: 6px 1fr; gap: var(--e-3); align-items: stretch; min-height: 56px; padding: var(--e-2) var(--e-3) var(--e-2) var(--e-2); border-radius: var(--r-chip); background: var(--c-suave); color: var(--c-tinta); text-decoration: none; }
+.semana .item-hora:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.semana .item-hora .faixa { border-radius: var(--r-pilula); background: var(--c-forte); }
+.semana .item-hora .corpo { display: grid; gap: 2px; align-content: center; min-width: 0; }
+.semana .item-hora .nome { font: var(--t-corpo); font-weight: 600; overflow-wrap: anywhere; }
+.semana .item-hora .meta { display: flex; align-items: center; gap: var(--e-1); font: var(--t-legenda); font-variant-numeric: tabular-nums; }
+.semana .item-hora.feita .nome, .semana .item-hora.feita .meta { color: var(--tinta-2); }
+.semana .item-hora .meta svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* A comparação em sete dias mantém títulos horizontais. A leitura fica limitada
+   pela largura real; nomes completos permanecem no nome acessível do botão.
+   A alternativa em três dias dá espaço também aos blocos simultâneos. */
+.semana .bloco.par { padding-inline: 1px; }
+.semana.semana-alt .bloco { padding: var(--e-1); text-align: left; }
+.semana.semana-alt .bloco .tit { overflow-wrap: anywhere; }
+.semana.semana-alt .bloco.par .tit { overflow-wrap: anywhere; }
+
+/* Linha de agora: 2 px em --acento por toda a largura, ponto na coluna de hoje e rótulo de horário na coluna das horas. */
+.semana .agora { position: absolute; z-index: 3; left: 0; right: 0; top: calc(var(--folga-topo) + var(--agora) * var(--meia) - 1px); height: 2px; background: var(--acento); pointer-events: none; }
+.semana .agora::before { content: ""; position: absolute; top: -4px; left: calc(var(--col-hora) + (100% - var(--col-hora)) * var(--hoje-pos) / var(--dias) - 5px); width: 10px; height: 10px; border-radius: 50%; background: var(--acento); }
+.semana .agora-pill { position: absolute; left: 0; top: 50%; transform: translateY(-50%); padding: 1px 3px; border-radius: var(--r-pilula); background: var(--acento); color: var(--sobre-acento); font: var(--t-legenda); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+
+
+
+/* Traço, além da cor, indica o grupo de dias em exibição no estudo. */
+.semana .sem-dias .cab-dia.em-vista { border-bottom: 2px solid var(--acento-tinta); border-radius: 0; }
+/* A tira só navega: hoje vira anel, para não repetir o círculo cheio do cabeçalho logo abaixo. */
+.semana .sem-dias .cab-dia.hoje { background: none; }
+.semana .sem-dias .cab-dia.hoje .num { background: none; color: var(--acento-tinta); box-shadow: inset 0 0 0 2px var(--acento); }
+
+
+.semana .item-hora { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
+
+/* Tela 5: calendário mensal. Grade, marcas e legenda ficam sob .mes-tela; o resumo do dia
+   vive numa janela (fora do <main>), então leva a classe própria .janela-resumo. */
+.mes-tela .mes-topo { display: grid; gap: var(--e-4); }
+.mes-tela .mes-cab { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.mes-tela .mes-cab h1 { font: var(--t-titulo); font-variation-settings: "SOFT" 100, "opsz" 36; }
+.mes-tela .mes-cab .setas { margin-right: calc(var(--e-2) * -1); }
+
+.mes-tela .mes { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0 var(--e-1); }
+.mes-tela .mes th { padding: 0 0 var(--e-1); font: var(--t-legenda); color: var(--tinta-2); text-align: center; }
+.mes-tela .mes td { padding: 0; }
+.mes-tela .dia { display: grid; justify-items: center; align-content: center; gap: var(--e-1); width: 100%; min-height: 60px; padding: 0; border: 0; background: transparent; border-radius: var(--r-campo); color: var(--tinta); font: var(--t-corpo); font-variant-numeric: tabular-nums; cursor: pointer; }
+.mes-tela .dia .num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-pilula); line-height: 1; }
+.mes-tela .dia .marcas { display: flex; align-items: center; justify-content: center; gap: 3px; height: 9px; }
+.mes-tela .dia[aria-current="date"] .num { background: var(--acento); color: var(--sobre-acento); font-weight: 700; }
+.mes-tela .dia.aberto { background: var(--superficie); box-shadow: inset 0 0 0 2px var(--tinta); font-weight: 700; }
+.mes-tela .dia:disabled { color: var(--apagado); cursor: default; }
+
+.mes-tela .m-tarefa, .mes-tela .m-nota, .mes-tela .m-habito { display: block; flex: none; }
+.mes-tela .m-tarefa { width: 8px; height: 8px; margin-inline: 2px; border-radius: 1px; background: var(--acento); transform: rotate(45deg); }
+.mes-tela .m-nota { width: 12px; height: 4px; border-radius: var(--r-pilula); background: var(--tinta-2); }
+.mes-tela .m-habito { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); }
+
+.mes-tela .chaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--e-3) var(--e-4); padding: var(--e-4); }
+.mes-tela .chaves li { display: flex; align-items: center; gap: var(--e-3); font: var(--t-apoio); }
+.mes-tela .chaves .amostra { flex: none; width: 24px; display: grid; place-items: center; }
+.mes-tela .chaves .amostra-hoje { width: 24px; height: 24px; border-radius: 50%; background: var(--acento); }
+
+.janela-resumo .janela-corpo { display: grid; gap: var(--e-5); align-content: start; }
+.janela-resumo .card { background: var(--superficie-2); box-shadow: none; }
+.janela-resumo h3 { font: var(--t-secao); }
+.janela-resumo .leitura .tarefa { grid-template-columns: 1fr; }
+.janela-resumo .leitura .corpo { --pad-tarefa: var(--e-2); gap: 2px; }
+.janela-resumo .estado { display: inline-flex; align-items: center; gap: 6px; font: var(--t-legenda); color: var(--tinta-2); }
+.janela-resumo .estado svg { width: 16px; height: 16px; }
+.janela-resumo .habitos-dia { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.janela-resumo .chip-habito { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 36px; padding: 4px var(--e-3) 4px 4px; border-radius: var(--r-pilula); background: var(--c-suave); color: var(--c-tinta); font: var(--t-apoio); font-weight: 600; }
+.janela-resumo .chip-habito i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--c-forte); color: var(--sobre-forte); }
+.janela-resumo .chip-habito svg { width: 16px; height: 16px; stroke-width: 2.5; }
+.janela-resumo .texto-dia { padding: var(--e-4); font: var(--t-corpo); text-wrap: pretty; white-space: pre-wrap; overflow-wrap: anywhere; }

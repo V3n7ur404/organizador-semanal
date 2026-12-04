@@ -1,0 +1,10 @@
+/* Ajustes: estados que o mockup não desenha (avisos ainda não pedidos, resultado do teste).
+   O resto do CSS da tela está em access.css, escopado por .tela-ajustes. */
+
+.tela-ajustes .estado-resumo.neutro svg { color: var(--acento-tinta); }
+
+.tela-ajustes .resultado:empty { margin-top: calc(var(--e-3) * -1); }
+.tela-ajustes .resultado p { display: flex; align-items: flex-start; gap: var(--e-2); font: var(--t-apoio); font-weight: 600; text-wrap: pretty; }
+.tela-ajustes .resultado svg { margin-top: 1px; }
+.tela-ajustes .resultado .ok svg { color: var(--ok); }
+.tela-ajustes .resultado .problema svg { color: var(--erro); }
